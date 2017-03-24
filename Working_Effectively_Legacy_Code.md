@@ -6,10 +6,12 @@ Its mandatory, no escape
 - Go for refactoring techniques for legacy code. 
 - No TDD applied for these scenarios, here production code is refactored with some confidence and techniques to have less impact
   1. Sprouting Class / Sprouting Method
-Create new classes or methods from the production code and then add new feature to it. As much as possible keep the sprouted elements separate
+- Create new classes or methods from the production code and then add new feature to it. As much as possible keep the sprouted elements separate
+- Tempting Temporaries - All temporary variables and conditions to include the new feature should be avoided.
   2. Separation of Concerns
   3. Wrapping Class / Wrapping Method
-Create delegates. Wrap existing production method, refactor it with new name, create new method with old rProduction method not to affect client. And then create own new algorithm for production method to execute.
+ - Create delegates. Wrap existing production method, refactor it with new name, create new method with old Production method not to affect client. And then create own new algorithm for production method to execute.
+- Can also be termed as Decorators. But too many decorators spoils code (Onion layers makes eyes water) 
 
 ### 7) It takes forever to make the change
 Its mainly because of **Lag Time**, the time to get response. Change to code and how must time it takes to get its response about correctness.
@@ -42,6 +44,6 @@ One thing in focus at a time, helps legacy refactoring.
 - Constructor does so many things in it
 
 Following cases are faced in legacy -
-1. The case of irritating paramters
+1. The case of irritating parameters
 - Pass Null or Null Object Pattern
 - Extract Interface for parallel implementation for Test OR Override production class to override required behaviour.
