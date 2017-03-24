@@ -2,7 +2,7 @@
 ## Changing the softwares
 Its mandatory, no escape
 ## Usual concerns
-### I don't have much time but I have to change it
+### 6) I don't have much time but I have to change it
 - Go for refactoring techniques for legacy code. 
 - No TDD applied for these scenarios, here production code is refactored with some confidence and techniques to have less impact
   1. Sprouting Class / Sprouting Method
@@ -11,11 +11,11 @@ Create new classes or methods from the production code and then add new feature 
   3. Wrapping Class / Wrapping Method
 Create delegates. Wrap existing production method, refactor it with new name, create new method with old rProduction method not to affect client. And then create own new algorithm for production method to execute.
 
-### It takes forever to make the change
+### 7) It takes forever to make the change
 Its mainly because of **Lag Time**, the time to get response. Change to code and how must time it takes to get its response about correctness.
 - Breaking Dependencies Techniques to be applied here.
 
-### How do I add the feature
+### 8) How do I add the feature
 Legacy code do not have Tests around it and getting them around is more difficult.
 So usually people tends to go for Sprouting/Wrapping methods around. But that has its own problems like
 - Duplicates
@@ -24,7 +24,7 @@ So usually people tends to go for Sprouting/Wrapping methods around. But that ha
 Hence the main focus should be to get legacy code under tests.
 
 **HOW**
-1. TDD
+1. TDD (Kent Beck's book Test-Driven Development by Example)
 Red - Green - Refactor principle
 One thing in focus at a time, helps legacy refactoring.
 2. Programming by Difference
@@ -34,3 +34,14 @@ One thing in focus at a time, helps legacy refactoring.
 - Care to be taken while overriding classes when 2 tests conflicts with requirement to return values from a overridden method. Focus should always to refactor Legacy code to absorb testing nature.
 - While refactoring legacy code, we might violate SRP but should be fine and mark it as candidate for future refactoring once the code comes under tests.
 - Also when the classes are inherited for certain behaviour to make code under test, it might violate LSP as well when the inherited version focuses on specific thing and child might not be fully substituting the Super.
+
+### 9) I cant get this class into Test Harness
+- Class object cannot be created
+- Test harness cannot build the class in it
+- Constructor has side effects
+- Constructor does so many things in it
+
+Following cases are faced in legacy -
+1. The case of irritating paramters
+- Pass Null or Null Object Pattern
+- Extract Interface for parallel implementation for Test OR Override production class to override required behaviour.
