@@ -16,4 +16,21 @@ Its mainly because of **Lag Time**, the time to get response. Change to code and
 - Breaking Dependencies Techniques to be applied here.
 
 ### How do I add the feature
+Legacy code do not have Tests around it and getting them around is more difficult.
+So usually people tends to go for Sprouting/Wrapping methods around. But that has its own problems like
+- Duplicates
+- No tests
+- fear to change
+Hence the main focus should be to get legacy code under tests.
 
+**HOW**
+1. TDD
+Red - Green - Refactor principle
+One thing in focus at a time, helps legacy refactoring.
+2. Programming by Difference
+- Specially for OO Code.
+- Works on Inheritance concepts But Inheritance when used excessively can make code difficult to understand, hence refactoring in the end after making tests run and getting legacy code covered is necessary.
+- Might need Private to Protected change for methods for overriding in test classes.
+- Care to be taken while overriding classes when 2 tests conflicts with requirement to return values from a overridden method. Focus should always to refactor Legacy code to absorb testing nature.
+- While refactoring legacy code, we might violate SRP but should be fine and mark it as candidate for future refactoring once the code comes under tests.
+- Also when the classes are inherited for certain behaviour to make code under test, it might violate LSP as well when the inherited version focuses on specific thing and child might not be fully substituting the Super.
