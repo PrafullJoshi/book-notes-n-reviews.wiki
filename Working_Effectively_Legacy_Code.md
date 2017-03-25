@@ -46,4 +46,23 @@ One thing in focus at a time, helps legacy refactoring.
 Following cases are faced in legacy -
 1. The case of irritating parameters
 - Pass Null or Null Object Pattern
-- Extract Interface for parallel implementation for Test OR Override production class to override required behaviour.
+- Extract Interface - for parallel implementation for Test OR Override production class to override required behaviour.
+- Subclass and override
+
+2. THe case of hidden dependency -
+- Parameterize the constructor having hidden depednecy
+      - Extract interface for those parameters whose implementation is to be replaced for tesitng
+- Preserve Constructor - overload with parameters for backward compatibility
+- Extract n override Getter (Not a good option but can be used in case required)
+
+3. The case of Construction Blob
+When no of parameters to constructor increases to large extent, beucase we have to remove Hiddne Dependency -
+- Factory Method
+- Supercede Instance Variable (Mainly recommended for C++ where factory methods like virtual functions cannot be called from constructor, for Java and C# use Factory Method to large extent)
+
+4. The case of irritating Global Dependency
+When class under test have many Global Variable state initialized at various places, includes Static Factories
+- Try to remove Singletonness of the Factory, protected Constructor will do to inject new instane at runtime for test.
+- Introduce Static Setter (Superseding method for getInstance())
+    - Have 'ForTest' in method name.
+    - Similar to instantiating, there should be cleanup method as well, should be cofigured in setup() and tearDown() of tests
