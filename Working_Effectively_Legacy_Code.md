@@ -3,7 +3,10 @@
 ## Glossary 
 1. Seam - The place in system where behavior can be varied without change or editing the code. E.g. the polymorphic functions where runtime implementation can be decided to go with.
 2. TDD - Test Driven Development, the sysem development which is driven by Tests.
-3. FIRST Principle for Tests - Fast, Isolated, Repeatable, Self Verifying, Timely 
+3. FIRST Principle for Tests - Fast, Isolated, Repeatable, Self Verifying, Timely
+4. Test Harness - Piece of software than enables Unit Testing
+5. Effect Sketch - Dependency diagram, not to follow UML but draw understand and scratch it
+6. Pinch Point - Most narrowing point in effect sketch, ideal place to test 
 
 
 ## Changing the softwares
@@ -235,3 +238,5 @@ Change in future in code under test make sure the original behavior is preserved
 
 ## References - 
 1. Martin Fowler's book Refactoring: Improving the Design of Existing Code (Addison-Wesley, 1999).
+2.  http://xunitpatterns.com
+3. https://www.martinfowler.com/articles/mocksArentStubs.html 
