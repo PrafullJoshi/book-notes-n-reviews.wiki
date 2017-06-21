@@ -51,3 +51,20 @@
 - Node has 2 interfaces 
    - Network Layer - For interacting with other nodes
    - RPC for node's owner
+
+12. tradeoffs
+- Permissioned Network
+-- No anonymous parties involved
+-- Facility to make use of off-ledger resolutions to deal with existing legal systems.
+-- Sybil attacks are prevented without POW
+
+- Point to Point 
+-- No Broadcasts
+-- Data privacy
+-- Need to know basis data sharing (what to share, to whom and the order can be controlled)
+-- Notary Services to replace Proof of work
+-- Fresh key pairs for each transaction
+
+- Corda uses UTXO model
+- Legal system, backed by legal document
+- Re uses JVM, SQL DB, Message Queues
