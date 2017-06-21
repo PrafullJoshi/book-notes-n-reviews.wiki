@@ -22,3 +22,32 @@
 - SubFlow - a process under process of Parent flow. Parent flow will wait for Sub Flow to get executed.
 - There is in built Library of Flows provided for CORDA to reuse for. 
 - Many flows can be processed by Node concurrently and they survive Node Restarts, Upgrades as well (as they work on serialization of data)
+
+7. Consensus
+- Checking validity of the proposed transaction
+- Validity Consensus - Signature validity 
+- Uniqueness Consensus - Double spending validity, checked only by Notary service
+
+8. Notaries
+- Prevents Double Spends
+- Optionally validates the transactions
+- Network can have multiple Notaries running diff Consensus Algo
+- notary is appointed
+- Structure - Notary could be Single Node, Mutually Trusting Cluster, mutually distrusting cluster
+- Consensus Algo - RAFT (high speed, high trust), BFT (low speed, low trust)
+- While validating the transaction (and all previous transactions producing input to current one) Notary service should be same and that is why there is Notary Change options
+
+9. Time Window
+- Committing a transaction by a notary in given time frame..
+- Time frame can be open in either end
+
+10. Oracles
+- Transaction contains a fact
+- Oracle Service signs the Transaction if fact is true
+- Uses Merkel Root hash calculations for verification
+
+11. Nodes
+- A JVM runtime instance running Corda Software on it
+- Node has 2 interfaces 
+   - Network Layer - For interacting with other nodes
+   - RPC for node's owner
