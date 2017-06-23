@@ -6,6 +6,10 @@
 2. Ledger
 
 3. States
+- Represents a Fact on ledger
+- Its immutable
+- Evolves by making old state as Historic and creating new out of it
+- Historic states are vaulted on store present on node
 
 4. Contracts
 
